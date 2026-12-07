@@ -1,3 +1,4 @@
+
 import express from "express";
 import cors from "cors";
 
@@ -12,6 +13,32 @@ app.get("/", (_req, res) => {
 });
 
 // Do not change code above this line
+
+function getTimestamp(date) {
+  const parsedDate =
+    date === undefined
+      ? new Date()
+      : /^\d+$/.test(date)
+        ? new Date(Number(date))
+        : new Date(date);
+
+  if (isNaN(parsedDate.getTime())) {
+    return { error: "Invalid Date" };
+  }
+
+  return {
+    unix: parsedDate.getTime(),
+    utc: parsedDate.toUTCString()
+  };
+}
+
+app.get("/api", (_req, res) => {
+  res.json(getTimestamp());
+});
+
+app.get("/api/:date", (req, res) => {
+  res.json(getTimestamp(req.params.date));
+});
 
 // Do not change code below this line
 
